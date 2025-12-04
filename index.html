@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Chick Headquarters</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0,0,0,0.3);
+            border-bottom: 5px solid #ffd700;
+        }
+        
+        .hero h1 {
+            font-size: 4em;
+            text-shadow: 3px 3px 0 #000;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        .hero p {
+            font-size: 1.5em;
+            font-style: italic;
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .member-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 3px solid #ffd700;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .member-card:hover {
+            transform: scale(1.15);
+            box-shadow: 0 20px 60px rgba(255,215,0,0.6);
+            z-index: 10;
+        }
+        
+        .member-card::before {
+            content: '🐔';
+            position: absolute;
+            font-size: 10em;
+            opacity: 0.1;
+            top: -20px;
+            right: -20px;
+            transform: rotate(-20deg);
+        }
+        
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 4px solid #ffd700;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        
+        .member-card:hover .member-avatar {
+            width: 100%;
+            height: 300px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s;
+        }
+        
+        .member-avatar .hover-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .member-card:hover .member-avatar .hover-img {
+            opacity: 1;
+        }
+        
+        .member-card:hover .member-avatar .default-img {
+            opacity: 0;
+        }
+        
+        .member-number {
+            background: #ffd700;
+            color: #000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .member-name {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+        
+        .member-title {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        
+        .member-quote {
+            font-size: 0.95em;
+            opacity: 0.9;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid rgba(255,215,0,0.3);
+        }
+        
+        .stats {
+            background: rgba(0,0,0,0.4);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .stats h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #ffd700;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #ffd700;
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        .stat-label {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0,0,0,0.5);
+            margin-top: 50px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🚫🐔 NO CHICK HEADQUARTERS 🐔🚫</h1>
+        <p>"Where roosters reign supreme!"</p>
+        <p>Nasheli Nights</p>
+    </div>
+    
+    <div class="container">
+        <div class="team-grid">
+            <div class="member-card">
+                <div class="member-avatar">
+                    <img class="default-img" src="WhatsApp Image 2025-12-04 at 16.41.58.jpeg" alt="Chad">
+                    <img class="hover-img" src="WhatsApp Image 2025-12-04 at 16.40.43.jpeg" alt="Chad Hover">
+                </div>
+                <div class="member-number">1</div>
+                <div class="member-name">Vansh Saini "Sexa"</div>
+                <div class="member-title">Import-Export 👀 Officer</div>
+                <div class="member-quote">"Assi tussi pind dia gedia marange"</div>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-avatar">
+                    <img class="default-img" src="WhatsApp Image 2025-11-28 at 17.25.37.jpeg" alt="Brad">
+                    <img class="hover-img" src="WhatsApp Image 2025-11-28 at 17.25.10.jpeg" alt="Brad Hover">
+                </div>
+                <div class="member-number">2</div>
+                <div class="member-name">Vansh Thakur "The Naughty Glancer"</div>
+                <div class="member-title">100 on priority</div>
+                <div class="member-quote">"Do you even lift, bro? Didn't think so."</div>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-avatar">
+                    <img class="default-img" src="WhatsApp Image 2025-11-28 at 20.59.00.jpeg" alt="Kevin">
+                    <img class="hover-img" src="Gemini_Generated_Image_ml1onjml1onjml1o.png" alt="Kevin Hover">
+                </div>
+                <div class="member-number">3</div>
+                <div class="member-name">Vikram Verma "Silencer"</div>
+                <div class="member-title">Casual......Talker</div>
+                <div class="member-quote">"NIT singers on top"</div>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-avatar">
+                    <img class="default-img" src="WhatsApp Image 2025-12-04 at 16.30.13.jpeg" alt="Jake">
+                    <img class="hover-img" src="WhatsApp Image 2025-12-04 at 16.27.19.jpeg" alt="Jake Hover">
+                </div>
+                <div class="member-number">4</div>
+                <div class="member-name">Vidur Chaudhary</div>
+                <div class="member-title">Jaat</div>
+                <div class="member-quote">"As thin as kurkure."</div>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-avatar">
+                    <img class="default-img" src="WhatsApp Image 2025-11-28 at 21.40.46.jpeg" alt="Derek">
+                    <img class="hover-img" src="WhatsApp Image 2025-12-04 at 16.04.54.jpeg" alt="Derek Hover">
+                </div>
+                <div class="member-number">5</div>
+                <div class="member-name">Vishal Kumar </div>
+                <div class="member-title">Meat Lover</div>
+                <div class="member-quote">"Palak takk chal sath mere..."</div>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-avatar">
+                    <img class="default-img" src="WhatsApp Image 2025-11-28 at 21.09.50.jpeg" alt="Mike">
+                    <img class="hover-img" src="WhatsApp Image 2025-11-28 at 21.04.51.jpeg" alt="Mike Hover">
+                </div>
+                <div class="member-number">6</div>
+                <div class="member-name">Akshit Sharma</div>
+                <div class="member-title">LGBTQ+ supporter</div>
+                <div class="member-quote">"2nd year target -- BJ"</div>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-avatar">
+                    <img class="default-img" src="WhatsApp Image 2025-12-04 at 15.57.13.jpeg" alt="Tyler">
+                    <img class="hover-img" src="WhatsApp Image 2025-12-04 at 15.57.13 (1).jpeg" alt="Tyler Hover">
+                </div>
+                <div class="member-number">7</div>
+                <div class="member-name">Vasu Pareek</div>
+                <div class="member-title">Chin Master</div>
+                <div class="member-quote">"Want to be inside forest"</div>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-avatar">
+                    <img class="default-img" src="WhatsApp Image 2025-12-04 at 16.01.30.jpeg" alt="Ryan">
+                    <img class="hover-img" src="WhatsApp Image 2025-12-04 at 16.01.30 (1).jpeg" alt="Ryan Hover">
+                </div>
+                <div class="member-number">8</div>
+                <div class="member-name">Vinit Kumar "Bhauu"</div>
+                <div class="member-title">Pani pataka master</div>
+                <div class="member-quote">"Do you wanna go on dolna with me"</div>
+            </div>
+            
+            <div class="member-card">
+                <div class="member-avatar">
+                    <img class="default-img" src="WhatsApp Image 2025-11-28 at 20.59.17.jpeg" alt="Alex">
+                    <img class="hover-img" src="WhatsApp Image 2025-11-28 at 17.36.34.jpeg" alt="Alex Hover">
+                </div>
+                <div class="member-number">9</div>
+                <div class="member-name">Arsh Mehra </div>
+                <div class="member-title">Chutiyo ka Badshah</div>
+                <div class="member-quote">"Harr chamakne wali cheej sona nahi hoti R bhi hoti hai"</div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <h2>HQ Statistics</h2>
+            <div class="stat-grid">
+                <div class="stat-item">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">Legendary Bros</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Chicks Allowed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Pure Chaos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Bad Decisions</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>🐓 No Chick Headquarters - Est. 2025 🐓</p>
+        <p style="font-size: 0.8em; margin-top: 10px; opacity: 0.8;">
+            "We're not saying we're better... just louder."
+        </p>
+    </footer>
+</body>
+</html>
